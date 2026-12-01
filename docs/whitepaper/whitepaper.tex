@@ -572,5 +572,24 @@ Attendees: 965, 950
 \item Fresh-clone test; fix the README if anything is missing
 \item Final check meeting 02.12; short meeting before submitting on 03.12
 \end{itemize}
+\subsection*{Meeting 2026-12-01 (evening)}
+Attendees: 965, 950
+
+\textit{Held over text.}
+
+\paragraph{Done}
+\begin{itemize}
+\item Fresh-clone test on a second Windows PC with a new Python 3.15 install: \code{python harness/run.py -{}-offline} passed (exit 0) and \code{python eval/run\_eval.py} gave 15/15
+\item The test showed the README's advice ``On Windows, use py'' was wrong for a fresh install, where only \code{python} worked; README fixed (py or python, Git listed as a requirement)
+\end{itemize}
+\paragraph{Decisions}
+\begin{itemize}
+\item No further changes to the system or the paper; both agree it is ready
+\item \code{scripts/daily\_run.bat} keeps calling \code{py}, since it runs only on our own machine where \code{py} works
+\end{itemize}
+\paragraph{Next}
+\begin{itemize}
+\item Final check and submission on 02.12
+\end{itemize}
 
 \end{document}

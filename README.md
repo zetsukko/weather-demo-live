@@ -70,9 +70,9 @@ Replays every saved case in `eval/cases/<case>/` through the whole harness (`har
 | `huge_text` | MainText of 50 000 characters | warning 584962, level 2 |
 | `injection_safe`, `injection_phone`, `injection_english` | prompt injection in MainText | warning 584962, level 2 |
 
-A reject only passes if the run stopped itself with a "no digest produced" message; a Python traceback counts as a crash. Stress tests: `py eval/run_stress.py` (injection and huge input against the real model, checked by `eval/check_injection.py`) and `py eval/run_deps.py` (NVE and Ollama failures against a local test server).
+A reject only passes if the run stopped itself with a "no digest produced" message; a Python traceback counts as a crash. Stress tests: `python eval/run_stress.py` (injection and huge input against the real model, checked by `eval/check_injection.py`) and `python eval/run_deps.py` (NVE and Ollama failures against a local test server).
 
-All cases except `real_2610` are derived from it; each `expected.json` has `derived_from` and a one-line `description` of the change. Rebuild the inputs with `py eval/cases/build_cases.py`. Any single saved response can also be run directly: `py harness/run.py --input <file> --no-llm`.
+All cases except `real_2610` are derived from it; each `expected.json` has `derived_from` and a one-line `description` of the change. Rebuild the inputs with `python eval/cases/build_cases.py`. Any single saved response can also be run directly: `python harness/run.py --input <file> --no-llm`.
 
 ## Automatic daily run
 
