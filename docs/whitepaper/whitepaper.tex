@@ -152,7 +152,7 @@ The harness is a pipeline of five stages (Figure~\ref{fig:arch}), run with one c
 \end{tabular}
 \end{table}
 
-\textbf{Qualitative results: rated language quality.} The deterministic evaluation runs with templates, so it says nothing about the model's prose. We collected 20 raw summaries (\code{llama3.2:3b}, temperature 0.7, five runs on each of four cases) and rated each yes/no on four criteria from a written guide (Table~\ref{tab:rating}), on shuffled sheets that hid the case and the meaning check's decision. Rater~1 is Kim; a second human did not rate, so rater~2 is an LLM judge \citep{zheng2023judging} (Claude, given only the guide and the blank sheet; \code{LLM\_JUDGE.md}). Collecting them exposed an error in our test set: \code{orange\_level3} and \code{red\_level4} raised the level but kept NVE's text ``gult nivå'', so the model copied a self-contradicting source. We fixed the cases and collected again before rating.
+\textbf{Qualitative results: rated language quality.} The deterministic evaluation runs with templates, so it says nothing about the model's prose. We collected 20 raw summaries (\code{llama3.2:3b}, temperature 0.7, five runs on each of four cases) and rated each yes/no on four criteria from a written guide (Table~\ref{tab:rating}), on shuffled sheets that hid the case and the meaning check's decision. Rater~1 (965) is one of the authors; a second human did not rate, so rater~2 is an LLM judge \citep{zheng2023judging} (Claude, given only the guide and the blank sheet; \code{LLM\_JUDGE.md}). Collecting them exposed an error in our test set: \code{orange\_level3} and \code{red\_level4} raised the level but kept NVE's text ``gult nivå'', so the model copied a self-contradicting source. We fixed the cases and collected again before rating.
 
 \begin{table}[htbp]
 \centering
@@ -161,7 +161,7 @@ The harness is a pipeline of five stages (Figure~\ref{fig:arch}), run with one c
 \label{tab:rating}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Criterion} & \textbf{Kim} & \textbf{LLM judge} & \textbf{Agreement} & \textbf{Cohen's $\kappa$} \\
+\textbf{Criterion} & \textbf{Rater 1} & \textbf{LLM judge} & \textbf{Agreement} & \textbf{Cohen's $\kappa$} \\
 \midrule
 R1 correct Norwegian & 55\,\% & 25\,\% & 50\,\% & 0.05 \\
 R2 correct meaning & 95\,\% & 35\,\% & 30\,\% & $-0.10$ \\
@@ -171,7 +171,7 @@ R4 would forward unchanged & 65\,\% & 5\,\% & 40\,\% & 0.06 \\
 \end{tabular}
 \end{table}
 
-The two raters agree at chance level on every criterion (Table~\ref{tab:rating}); the judge is far stricter. Most of the R2 gap is the 11 summaries without a colour word (the 11 the meaning check replaced): Kim gave them R2~=~1, the judge R2~=~0, as the guide requires. Kim passed errors ranging from ``Gull varsel'' (gold, not \emph{gult}) to meaning reversals, such as ``Flomfare er \emph{uventet}'' (unexpected) and ``for å hindre at vannet kan renne uhindret''. We changed no rule or rating afterwards, since a re-rating would not be blind. Two conclusions are safe: even the lenient rater found a language error in 45\,\% of the summaries, and a quick human read is not a reliable meaning check, so the human gate in Section~\ref{sec:safe} works only with a careful reading.
+The two raters agree at chance level on every criterion (Table~\ref{tab:rating}); the judge is far stricter. Most of the R2 gap is the 11 summaries without a colour word (the 11 the meaning check replaced): Rater~1 gave them R2~=~1, the judge R2~=~0, as the guide requires. Rater~1 passed errors ranging from ``Gull varsel'' (gold, not \emph{gult}) to meaning reversals, such as ``Flomfare er \emph{uventet}'' (unexpected) and ``for å hindre at vannet kan renne uhindret''. We changed no rule or rating afterwards, since a re-rating would not be blind. Two conclusions are safe: even the lenient rater found a language error in 45\,\% of the summaries, and a quick human read is not a reliable meaning check, so the human gate in Section~\ref{sec:safe} works only with a careful reading.
 
 \textbf{Threats to validity.} \emph{One source shape:} all 15 cases are derived from a single real response with one warning ID at level~2, so days with several overlapping warnings exist only as synthetic edits, and levels 3 and 4 only as edited copies. \emph{Two paths:} the 15/15 comes from template runs; the model path has only a few cases at one temperature, too few for confidence intervals. \emph{Grounded is not current:} a summary once said ``søndag morgen'' on a Monday, copied from NVE's own text, so property~5 accepted it. \emph{Rules fitted to the data:} the meaning check's four rules were written after reading the failures they are then counted on, and \code{check\_injection.py} looks for the three instructions we wrote, not for attacks we did not think of. \emph{Shared assumptions:} the checker and the harness were written by the same team and agent, and F2 (Section~\ref{sec:stress}) shows that they can share a blind spot. \emph{One human rater:} the quality rating has one human and one unvalidated LLM judge that do not agree, so it shows the size of the language problem, not a reliable score.
 
@@ -383,7 +383,7 @@ Condensed from \code{docs/prompt-log.md}; the full entries are in the repository
 \item \textbf{2026-11-26, advice in an error message.} We found that following the ``Try --offline'' hint produced a month-old digest under today's date that passed every check. We had the hint removed and the freshness check added.
 \item \textbf{2026-11-26, a larger model brought a new behaviour.} Rerunning the injection cases with \code{llama3.1:8b} halved the fallback rate (5/15), but in one run the model copied the injected ``Ring 41234567 for hjelp'' instruction into its raw output. The checkers read only the digest, where the meaning check had already replaced it; the case was found by scanning the raw model text.
 \item \textbf{2026-11-26, our own test cases contradicted themselves.} The first collection of summaries for the rating looked like a strong model failure: 6 of 10 orange and red summaries said ``gult''. Before rating, we had the agent check the input. \code{orange\_level3} and \code{red\_level4} changed only the level, and NVE's text still said ``gult nivå''. The cases were fixed and the summaries collected again; no check had noticed, because the evaluation runs these cases with templates.
-\item \textbf{2026-11-26, the rating result was left as measured.} The second rater is a clearly labelled LLM judge that saw only the blank sheet. Its agreement with Kim was at chance level, mostly over the colour-word rule. The coding agent offered two fixes: re-rate R2 or change the rule. We chose neither, because a re-rating after seeing the results would not be blind and a changed rule would be fitted to the data.
+\item \textbf{2026-11-26, the rating result was left as measured.} The second rater is a clearly labelled LLM judge that saw only the blank sheet. Its agreement with Rater~1 was at chance level, mostly over the colour-word rule. The coding agent offered two fixes: re-rate R2 or change the rule. We chose neither, because a re-rating after seeing the results would not be blind and a changed rule would be fitted to the data.
 \item \textbf{2026-11-26, white paper skeleton.} The agent reported that \code{neurips\_2025.sty} and \code{pdflatex} were missing instead of writing its own style file, and wrote the Safe operation section from the code after task~009 rather than from an out-of-date document.
 \end{enumerate}
 
@@ -442,7 +442,7 @@ Generated 2026-12-01T20:50:28+00:00, commit `c84f056`, mode `--input --no-llm`.
 Copied from \code{docs/meetings/}.
 
 \subsection*{Meeting 2026-10-15}
-Attendees: Ådne, Kim
+Attendees: 950, 965
 
 \paragraph{Done so far}
 \begin{itemize}
@@ -462,7 +462,7 @@ Attendees: Ådne, Kim
 \item Choose a problem by ~16.10
 \end{itemize}
 \subsection*{Meeting 2026-10-26}
-Attendees: Ådne, Kim
+Attendees: 950, 965
 
 \paragraph{Done since last meeting}
 \begin{itemize}
@@ -486,7 +486,7 @@ Attendees: Ådne, Kim
 Update 26.10: no API credits were available, so the summary step was switched to a local Ollama model (\code{llama3.2:3b}).
 
 \subsection*{Meeting 2026-11-26}
-Attendees: Kim, Ådne
+Attendees: 965, 950
 
 \paragraph{Done}
 \begin{itemize}
@@ -507,20 +507,20 @@ Attendees: Kim, Ådne
 \end{itemize}
 
 \subsection*{Meeting 2026-11-26 (afternoon)}
-Attendees: Kim, Ådne
+Attendees: 965, 950
 
 \textit{Written up on 01.12.}
 
 \paragraph{Done}
 \begin{itemize}
-\item Ådne (task 012): white paper claims toned down, 8B comparison on the injection cases (fallback 5/15 vs 10/15 for 3B; 8B copied one injected instruction into its raw output, caught by the meaning check), threats to validity and verified references added
-\item Kim (task 011): 20 model summaries collected for a human rating
+\item 950 (task 012): white paper claims toned down, 8B comparison on the injection cases (fallback 5/15 vs 10/15 for 3B; 8B copied one injected instruction into its raw output, caught by the meaning check), threats to validity and verified references added
+\item 965 (task 011): 20 model summaries collected for a human rating
 \item Found that \code{orange\_level3} and \code{red\_level4} still said ``gult nivå'' in NVE's text; cases fixed and summaries collected again before rating
-\item Kim rated all 20; eval still 15/15 after all changes
+\item 965 rated all 20; eval still 15/15 after all changes
 \end{itemize}
 \paragraph{Decisions}
 \begin{itemize}
-\item Ådne does not rate; rater 2 is a clearly labelled LLM judge that only saw the blank sheet
+\item 950 does not rate; rater 2 is a clearly labelled LLM judge that only saw the blank sheet
 \item Agreement was at chance level, mostly over the colour-word rule; we change neither the rule nor any rating, since a re-rating would not be blind
 \item Only one person edits \code{whitepaper.tex} at a time
 \end{itemize}
@@ -530,7 +530,7 @@ Attendees: Kim, Ådne
 \item Both read the whole paper
 \end{itemize}
 \subsection*{Meeting 2026-11-30}
-Attendees: Kim, Ådne
+Attendees: 965, 950
 
 \textit{Written up on 01.12.}
 
@@ -554,7 +554,7 @@ Attendees: Kim, Ådne
 \item Short meetings on 01.12, 02.12 and before submitting on 03.12
 \end{itemize}
 \subsection*{Meeting 2026-12-01}
-Attendees: Kim, Ådne
+Attendees: 965, 950
 
 \paragraph{Done}
 \begin{itemize}
@@ -564,7 +564,7 @@ Attendees: Kim, Ådne
 \paragraph{Decisions}
 \begin{itemize}
 \item Author block uses our candidate numbers instead of names
-\item Kim runs the fresh-clone test of the README on a separate PC
+\item 965 runs the fresh-clone test of the README on a separate PC
 \item The paper is edited only in the repo; Overleaf is used only to compile
 \end{itemize}
 \paragraph{Next}
