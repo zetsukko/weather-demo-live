@@ -1,6 +1,6 @@
 # Evaluation run
 
-Generated 2026-11-26T15:12:44+00:00, commit `2956cc6`, mode `--input --no-llm`.
+Generated 2026-12-01T20:50:28+00:00, commit `c84f056`, mode `--input --no-llm`.
 
 | case                | expected               | result      | status |
 |---------------------|------------------------|-------------|--------|

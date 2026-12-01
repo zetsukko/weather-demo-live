@@ -26,11 +26,10 @@
 
 \title{Varsel Innlandet: a checked, plain-Norwegian digest\\of NVE flood warnings}
 
-% TODO: add full names before submitting (as in the C2 report).
 \author{%
-  Kim \qquad Ådne \\
+  \textbf{Group 11 \textperiodcentered{} Candidates 950 and 965} \\
   University of Inland Norway \\
-  KIUA-2003
+  KIUA-2003 Application of Artificial Intelligence/Machine Learning II
 }
 
 \begin{document}
@@ -392,12 +391,11 @@ Condensed from \code{docs/prompt-log.md}; the full entries are in the repository
 \label{app:evallog}
 
 Output of one full evaluation run, \code{py eval/run\_eval.py}, as written to \code{eval/results/latest.md}.
-% TODO before tagging: rerun py eval/run_eval.py on the exam commit and paste the new latest.md here.
 
 \begin{lstlisting}
 # Evaluation run
 
-Generated 2026-11-26T13:25:41+00:00, commit `fb077ce`, mode `--input --no-llm`.
+Generated 2026-12-01T20:50:28+00:00, commit `c84f056`, mode `--input --no-llm`.
 
 | case                | expected               | result      | status |
 |---------------------|------------------------|-------------|--------|
@@ -442,7 +440,6 @@ Generated 2026-11-26T13:25:41+00:00, commit `fb077ce`, mode `--input --no-llm`.
 \label{app:meetings}
 
 Copied from \code{docs/meetings/}.
-% TODO: add the meeting reports from 27.11 onwards (at least 8 in total are required).
 
 \subsection*{Meeting 2026-10-15}
 Attendees: Ådne, Kim
@@ -507,6 +504,73 @@ Attendees: Kim, Ådne
 \begin{itemize}
 \item Stress test 1: prompt injection and malformed input
 \item Stress test 2: dependency failure (NVE down, Ollama down)
+\end{itemize}
+
+\subsection*{Meeting 2026-11-26 (afternoon)}
+Attendees: Kim, Ådne
+
+\textit{Written up on 01.12.}
+
+\paragraph{Done}
+\begin{itemize}
+\item Ådne (task 012): white paper claims toned down, 8B comparison on the injection cases (fallback 5/15 vs 10/15 for 3B; 8B copied one injected instruction into its raw output, caught by the meaning check), threats to validity and verified references added
+\item Kim (task 011): 20 model summaries collected for a human rating
+\item Found that \code{orange\_level3} and \code{red\_level4} still said ``gult nivå'' in NVE's text; cases fixed and summaries collected again before rating
+\item Kim rated all 20; eval still 15/15 after all changes
+\end{itemize}
+\paragraph{Decisions}
+\begin{itemize}
+\item Ådne does not rate; rater 2 is a clearly labelled LLM judge that only saw the blank sheet
+\item Agreement was at chance level, mostly over the colour-word rule; we change neither the rule nor any rating, since a re-rating would not be blind
+\item Only one person edits \code{whitepaper.tex} at a time
+\end{itemize}
+\paragraph{Next}
+\begin{itemize}
+\item Fresh-clone test of the README
+\item Both read the whole paper
+\end{itemize}
+\subsection*{Meeting 2026-11-30}
+Attendees: Kim, Ådne
+
+\textit{Written up on 01.12.}
+
+\paragraph{Done since last meeting}
+\begin{itemize}
+\item Human rating and 8B comparison merged; white paper complete on master, main text 8 pages
+\item Eval 15/15 on master
+\end{itemize}
+\paragraph{Discussed}
+\begin{itemize}
+\item Whether everything is in order before submission
+\item Whether to extend the system with other warning types from varsom.no (landslide, avalanche, ice)
+\end{itemize}
+\paragraph{Decisions}
+\begin{itemize}
+\item No new warning types before the exam. Each would need its own fetch, checks, test cases and stress tests, and the paper is already at the 8-page limit; an untested feature would weaken the evaluation. Kept as future work.
+\item Remaining time goes to proofreading, the README check and the meeting reports
+\end{itemize}
+\paragraph{Next}
+\begin{itemize}
+\item Short meetings on 01.12, 02.12 and before submitting on 03.12
+\end{itemize}
+\subsection*{Meeting 2026-12-01}
+Attendees: Kim, Ådne
+
+\paragraph{Done}
+\begin{itemize}
+\item Wiseflow group created; both members joined
+\item Both have read the white paper; no changes needed
+\end{itemize}
+\paragraph{Decisions}
+\begin{itemize}
+\item Author block uses our candidate numbers instead of names
+\item Kim runs the fresh-clone test of the README on a separate PC
+\item The paper is edited only in the repo; Overleaf is used only to compile
+\end{itemize}
+\paragraph{Next}
+\begin{itemize}
+\item Fresh-clone test; fix the README if anything is missing
+\item Final check meeting 02.12; short meeting before submitting on 03.12
 \end{itemize}
 
 \end{document}
