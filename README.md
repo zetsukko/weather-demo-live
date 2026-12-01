@@ -11,6 +11,7 @@ The model writes prose only. Warning IDs, danger levels, areas and dates are cop
 ## Requirements
 
 - Python 3.10 or newer (standard library only; no packages to install)
+- Git, to clone the repository.
 - Optional: [Ollama](https://ollama.com) with `llama3.2:3b` (`ollama pull llama3.2:3b`) for the summary step. Without a model, deterministic template summaries are used.
 
 ## Reproduce a run
@@ -30,7 +31,7 @@ python harness/run.py --save-fixture
 python eval/check_digest.py
 ```
 
-On Windows, use `py` instead of `python`.
+On Windows, use `py` or `python`, whichever your Python installation provides.
 
 A successful run ends with `PASS` and exit code 0. Exit codes of `harness/run.py`:
 
@@ -51,7 +52,7 @@ Output:
 ## Evaluation run
 
 ```bash
-py eval/run_eval.py
+python eval/run_eval.py
 ```
 
 Replays every saved case in `eval/cases/<case>/` through the whole harness (`harness/run.py --input <case>/nve.json --no-llm`, so it is deterministic and needs no network or model), runs `eval/check_digest.py`, and compares the outcome with the case's `expected.json`. It prints a table (case, expected, result, PASS/FAIL) with totals and writes `eval/results/latest.md` and `eval/results/latest.json`. Exit code 0 means every case passed.
